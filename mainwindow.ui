@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>850</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>File Zipper</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow, QWidget { background-color: #f8f9fa; color: #202124; font-family: "Segoe UI"; font-size: 10pt; }
+QLabel { color: #202124; padding: 5px; }
+QPushButton { background-color: #19a974; color: #ffffff; border: 1px solid #148f61; border-radius: 7px; padding: 10px 18px; font-weight: bold; }
+QPushButton:hover { background-color: #22c58b; border: 1px solid #19a974; }
+QPushButton:pressed { background-color: #12845a; }
+QPushButton:disabled { background-color: #e8eaed; border: 1px solid #dadce0; color: #9aa0a6; }
+QLineEdit, QComboBox { background-color: #ffffff; color: #202124; border: 2px solid #dadce0; border-radius: 7px; padding: 9px; }
+QLineEdit:focus, QComboBox:focus { border: 2px solid #19a974; }
+QComboBox::drop-down { border: 0px; }
+QProgressBar { background-color: #e8eaed; color: #202124; border: 1px solid #dadce0; border-radius: 6px; text-align: center; min-height: 20px; }
+QProgressBar::chunk { background-color: #19a974; border-radius: 4px; }
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="titleLabel">
+    <property name="geometry">
+     <rect><x>300</x><y>10</y><width>241</width><height>51</height></rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel#titleLabel { color: #0d652d; font-size: 20pt; font-weight: bold; background-color: transparent; }</string>
+    </property>
+    <property name="text"><string>FILE ZIPPER</string></property>
+    <property name="alignment"><set>Qt::AlignCenter</set></property>
+   </widget>
+
+   <!-- General File Section (Huffman) -->
+   <widget class="QLabel" name="generalLabel">
+    <property name="geometry"><rect><x>100</x><y>70</y><width>641</width><height>30</height></rect></property>
+    <property name="styleSheet"><string notr="true">QLabel { color: #0f9d58; font-weight: bold; font-size: 12pt; border-bottom: 2px solid #0f9d58; }</string></property>
+    <property name="text"><string>General File Compression (Huffman)</string></property>
+   </widget>
+   <widget class="QLineEdit" name="filePathEdit">
+    <property name="geometry"><rect><x>100</x><y>110</y><width>511</width><height>40</height></rect></property>
+    <property name="placeholderText"><string>Choose a general file (*.txt, *.docx, etc.)...</string></property>
+   </widget>
+   <widget class="QPushButton" name="browseButton">
+    <property name="geometry"><rect><x>620</x><y>110</y><width>121</width><height>40</height></rect></property>
+    <property name="text"><string>Browse</string></property>
+   </widget>
+   <widget class="QPushButton" name="compressButton">
+    <property name="geometry"><rect><x>100</x><y>160</y><width>311</width><height>42</height></rect></property>
+    <property name="text"><string>Compress File</string></property>
+   </widget>
+   <widget class="QPushButton" name="decompressButton">
+    <property name="geometry"><rect><x>430</x><y>160</y><width>311</width><height>42</height></rect></property>
+    <property name="styleSheet"><string notr="true">QPushButton { background-color: #f1f3f4; color: #3c4043; border: 2px solid #dadce0; } QPushButton:hover { background-color: #e8eaed; border: 2px solid #bdc1c6; } QPushButton:pressed { background-color: #dadce0; } </string></property>
+    <property name="text"><string>Decompress File</string></property>
+   </widget>
+
+   <!-- PDF Optimization Section (Ghostscript) -->
+   <widget class="QLabel" name="pdfSectionLabel">
+    <property name="geometry"><rect><x>100</x><y>230</y><width>641</width><height>30</height></rect></property>
+    <property name="styleSheet"><string notr="true">QLabel { color: #1a73e8; font-weight: bold; font-size: 12pt; border-bottom: 2px solid #1a73e8; }</string></property>
+    <property name="text"><string>PDF Optimization (Ghostscript)</string></property>
+   </widget>
+   <widget class="QLineEdit" name="gsPathEdit">
+    <property name="geometry"><rect><x>100</x><y>270</y><width>511</width><height>40</height></rect></property>
+    <property name="text"><string>gswin64c.exe</string></property>
+    <property name="placeholderText"><string>Path to gswin64c.exe...</string></property>
+   </widget>
+   <widget class="QPushButton" name="browseGsButton">
+    <property name="geometry"><rect><x>620</x><y>270</y><width>121</width><height>40</height></rect></property>
+    <property name="styleSheet"><string notr="true">QPushButton { background-color: #1a73e8; border: 1px solid #185abc; } QPushButton:hover { background-color: #4285f4; }</string></property>
+    <property name="text"><string>Locate GS</string></property>
+   </widget>
+   <widget class="QLineEdit" name="pdfFilePathEdit">
+    <property name="geometry"><rect><x>100</x><y>320</y><width>511</width><height>40</height></rect></property>
+    <property name="placeholderText"><string>Choose a PDF file to optimize...</string></property>
+   </widget>
+   <widget class="QPushButton" name="browsePdfButton">
+    <property name="geometry"><rect><x>620</x><y>320</y><width>121</width><height>40</height></rect></property>
+    <property name="styleSheet"><string notr="true">QPushButton { background-color: #1a73e8; border: 1px solid #185abc; } QPushButton:hover { background-color: #4285f4; }</string></property>
+    <property name="text"><string>Browse</string></property>
+   </widget>
+   <widget class="QComboBox" name="pdfPresetCombo">
+    <property name="geometry"><rect><x>100</x><y>370</y><width>311</width><height>42</height></rect></property>
+   </widget>
+   <widget class="QPushButton" name="pdfOptimizeButton">
+    <property name="geometry"><rect><x>430</x><y>370</y><width>311</width><height>42</height></rect></property>
+    <property name="styleSheet"><string notr="true">QPushButton { background-color: #f29900; border: 1px solid #ea8600; } QPushButton:hover { background-color: #fbbc04; border: 1px solid #f29900; }</string></property>
+    <property name="text"><string>Optimize PDF</string></property>
+   </widget>
+
+   <!-- Shared Status Area -->
+   <widget class="QProgressBar" name="progressBar">
+    <property name="geometry"><rect><x>100</x><y>440</y><width>641</width><height>24</height></rect></property>
+    <property name="value"><number>0</number></property>
+   </widget>
+   <widget class="QLabel" name="originalSizeLabel">
+    <property name="geometry"><rect><x>100</x><y>480</y><width>311</width><height>58</height></rect></property>
+    <property name="styleSheet"><string notr="true">QLabel { background-color: #ffffff; border: 1px solid #dadce0; border-radius: 8px; padding: 12px; font-size: 11pt; }</string></property>
+    <property name="text"><string>Original size: —</string></property>
+   </widget>
+   <widget class="QLabel" name="compressedSizeLabel">
+    <property name="geometry"><rect><x>430</x><y>480</y><width>311</width><height>58</height></rect></property>
+    <property name="styleSheet"><string notr="true">QLabel { background-color: #ffffff; border: 1px solid #dadce0; border-radius: 8px; padding: 12px; font-size: 11pt; }</string></property>
+    <property name="text"><string>Result size: —</string></property>
+   </widget>
+   <widget class="QLabel" name="ratioLabel">
+    <property name="geometry"><rect><x>100</x><y>550</y><width>641</width><height>52</height></rect></property>
+    <property name="styleSheet"><string notr="true">QLabel { background-color: #ffffff; border: 1px solid #dadce0; border-radius: 8px; padding: 12px; font-size: 11pt; }</string></property>
+    <property name="text"><string>Efficiency: —</string></property>
+   </widget>
+   <widget class="QLabel" name="statusLabel">
+    <property name="geometry"><rect><x>100</x><y>620</y><width>641</width><height>51</height></rect></property>
+    <property name="styleSheet"><string notr="true">QLabel { background-color: #e6f4ea; color: #137333; border: 1px solid #ceead6; border-radius: 6px; padding: 10px; font-size: 10pt; }</string></property>
+    <property name="text"><string>Ready — select a file to begin.</string></property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
